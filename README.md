@@ -1,25 +1,38 @@
 # AES Archive PWA wrapper
 
-This static site gives the AES Streamlit Cloud app its own installable web-app name and icon.
+An installable web-app shell that gives the AES document archive its own name, icon and full-screen window on a phone.
 
-## Contents
-- `index.html`: full-screen wrapper for `https://aes-archive.streamlit.app/`
-- `manifest.webmanifest`: app name, short name, and PWA icon declarations
-- `icons/aes.svg`: scalable vector source for the AES mark
-- `icons/aes-192.png`, `icons/aes-512.png`: high-resolution PNG fallbacks rendered from the SVG
-- `apple-touch-icon.png`, `favicon.png`: browser/mobile icons
-- `sw.js`: minimal service worker registration
+The AES archive is an internal document-search app built with Streamlit. A Streamlit page opened in a browser tab has no app identity: no icon on the home screen and a browser address bar. This repository is a small static page that embeds the archive in a full-screen iframe and publishes a web app manifest, so Android Chrome can offer "Install app" and iOS can "Add to Home Screen".
 
-## Deploy using GitHub Pages
-1. Create a **new** GitHub repository, e.g. `aes-pwa` (do not replace the existing AES repository).
-2. Upload all files and the `icons` folder from this package to the repository root.
-3. In the new repository, open **Settings → Pages**.
-4. Under Build and deployment, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-5. Wait for GitHub Pages to publish. The public URL will look like `https://YOUR-USERNAME.github.io/aes-pwa/`.
-6. Open that new URL in Android Chrome. Use **Install app** or **Add to Home screen**.
-7. Remove the old Streamlit shortcut first; it will not update its icon/name retroactively.
+The repository contains no company data and no archive code. It only wraps a URL.
 
-## Important
-- This wrapper does not modify the existing Streamlit code or data.
-- The Streamlit app is embedded in an iframe using Streamlit's `embed=true` option.
-- Test sign-in, file uploads/downloads, and all key AES workflows before relying on the wrapper. If any workflow fails inside the iframe, use a standalone PWA frontend/proxy approach instead.
+## What is in it
+
+- `index.html`: a full-screen iframe pointing at the archive with Streamlit's `embed=true` option, plus the manifest, icon and theme-colour tags. It registers the service worker over HTTPS.
+- `manifest.webmanifest`: name "AES Archive | Company System", short name "AES", `standalone` display, theme colour `#123d70`, SVG and PNG icons.
+- `sw.js`: a minimal service worker (it takes control of the page but does not cache anything yet). It exists so the browser treats the page as installable.
+- `icons/`, `apple-touch-icon.png`, `favicon.png`: the AES mark.
+
+## Stack
+
+Plain HTML, JSON and JavaScript. No build step, no dependencies.
+
+## Deploy
+
+Publish the repository root on any static host. With GitHub Pages: Settings, Pages, deploy from branch `main`, folder `/ (root)`. GitHub Pages is not currently enabled for this repository, so there is no published URL yet.
+
+The archive address is set once, in the `src` of the iframe in `index.html`.
+
+## Install on a phone
+
+Open the published URL in Chrome on Android and choose Install app, or in Safari on iOS choose Share, then Add to Home Screen. Remove any older shortcut first, because shortcuts do not pick up a new icon or name.
+
+## Limitations
+
+- It embeds another site in an iframe. Anything that does not work inside an iframe (sign-in, file upload or download, clipboard) must be tested before relying on it. If something breaks, a standalone front end or proxy is the alternative.
+- The service worker does not cache, so the app does not work offline.
+- It still depends on the wrapped app being available.
+
+## Author
+
+Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
