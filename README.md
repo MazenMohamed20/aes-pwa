@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/3-repo-aes-pwa.png" alt="aes-pwa" width="100%">
+</p>
+
 # AES Archive PWA wrapper
 
 An installable web-app shell that gives the AES document archive its own name, icon and full-screen window on a phone.
@@ -36,3 +40,4 @@ Open the published URL in Chrome on Android and choose Install app, or in Safari
 ## Author
 
 Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
+
