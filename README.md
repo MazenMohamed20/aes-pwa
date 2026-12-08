@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/3-repo-aes-pwa.png" alt="aes-pwa" width="100%">
+  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/20-repo-aes-pwa.png" alt="aes-pwa" width="100%">
 </p>
 
 # AES Archive PWA wrapper
@@ -40,4 +40,5 @@ Open the published URL in Chrome on Android and choose Install app, or in Safari
 ## Author
 
 Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
+
 
